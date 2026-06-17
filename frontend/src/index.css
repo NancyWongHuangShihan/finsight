@@ -1,0 +1,219 @@
+:root {
+  /* ── 色板：财务台账质感——暖纸色底 + 墨色文字 + 玉绿/砖红做盈亏对比，不用默认蓝 ── */
+  --paper:      #F7F6F1;
+  --paper-2:    #FFFFFF;
+  --ink:        #1E1D1B;
+  --ink-soft:   #6B6760;
+  --line:       #E2DFD6;
+  --jade:       #1F6F5C;   /* 正向/盈利 */
+  --jade-soft:  #E4F0EC;
+  --brick:      #A8453F;   /* 负向/风险 */
+  --brick-soft: #F5E6E3;
+  --amber:      #B6862C;   /* 次要强调（报告期标注） */
+
+  --font-display: 'Noto Serif SC', serif;
+  --font-body:    'Noto Sans SC', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  height: 100vh;
+}
+@media (max-width: 860px) {
+  .app-shell { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+}
+
+/* ── 左：聊天栏 ── */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--paper-2);
+  min-height: 0;
+}
+.chat-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-mark {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: 4px;
+}
+.chat-panel__head h1 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.chat-panel__head p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chat-hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  line-height: 1.7;
+}
+.chat-msg {
+  border-left: 2px solid var(--line);
+  padding: 2px 0 2px 12px;
+}
+.chat-msg--user { border-color: var(--ink); }
+.chat-msg--assistant { border-color: var(--jade); }
+.chat-msg--loading { border-color: var(--amber); opacity: 0.75; }
+.chat-msg__role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.chat-msg p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+.chat-input input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.chat-input input:focus { outline: 2px solid var(--jade); outline-offset: 1px; }
+.chat-input button {
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chat-input button:disabled { opacity: 0.4; cursor: default; }
+
+/* ── 右：报告栏 ── */
+.report-panel { padding: 28px 32px; overflow-y: auto; }
+.report-panel__eyebrow,
+.report-empty__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.report-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 420px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.company-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 22px 8px;
+}
+.company-card__head h3 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+.company-card__head .ticker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-left: 6px;
+}
+
+.dim {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.dim__label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.as-of {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber);
+  font-weight: 400;
+}
+
+.num-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.num-badge {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin-top: 4px;
+}
+.num-badge strong {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  margin-left: 4px;
+}

@@ -1,0 +1,14 @@
+# Python
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/akshare_schema.txt
+backend/explore.py
+
+# Node
+frontend/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
